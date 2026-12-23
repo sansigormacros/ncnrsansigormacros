@@ -267,13 +267,15 @@ Proc V_NormalizeDIV_proc(carriageStr)
 	string carriageStr = "F"
 	//	String reducedFolderType="COR",carriageStr="F"
 	//	Prompt reducedFolderType, "reduced data folder"
-	Prompt carriageStr, "panels to group", popup, "Individual;B;All 8;All F All M;"
+//	Prompt carriageStr, "panels to group", popup, "Individual;B;All 8;All F All M;"
+	Prompt carriageStr, "panels to group", popup, "Individual;"
 
 	Vf_NormalizeDIV_proc(carriageStr)
 EndMacro
 
 // this function now treats all 8 panels in different ways
 // for the normalization.
+//
 // it is assuming that data from both carriages has been reduced to the COR stage
 // and has been copied over to the STO folder where it will be normalized before
 // copying to the DIV folder for saving.
@@ -281,21 +283,40 @@ EndMacro
 // After testing and some careful thought, INDIVIDUAL is the correct method of
 // normalization. Other methods are left for testing, but should not be used.
 //
+// (change the Prompt line in V_NormalizeDIV_proc to allow the "non-standard" selections)
+//
 Function Vf_NormalizeDIV_proc(string carriageStr)
 
+
+	// ask the user if they want to set the back detector to unity.
+	// each panel of detector data is copied from COR for normalization
+	// The back detector (if set to ignore) will have a dummy "x" that is not unity
+	// and will not normalize correctly
+	DoAlert 1,"Do you want to set the back detector to unity?"
+	if(V_flag==1)
+		Wave w = root:Packages:NIST:VSANS:STO:entry:instrument:detector_B:data			// hard-wired
+		w = 1
+		Wave w_err = root:Packages:NIST:VSANS:STO:entry:instrument:detector_B:data_error		//just to be complete
+		w = 0.01
+	endif 
+
+
 	if(cmpstr(carriageStr, "B") == 0)
+		DoAlert 0,"This is NOT the recommended normalization procedure. Proceed with caution"
 		V_NormalizeDIV_onePanel("STO", "B")
 		return (0)
 	endif
 
 	if(cmpstr(carriageStr, "All 8") == 0)
-		//		DoAlert 0,"data for both carriages must already be in STO"
+		DoAlert 0,"This is NOT the recommended normalization procedure. Proceed with caution"
+		DoAlert 0,"data for both carriages must already be in STO"
 		V_NormalizeDIV_allEight("STO") //forces reduced folder type to STO
 		return (0)
 	endif
 
 	if(cmpstr(carriageStr, "All F All M") == 0)
-		//		DoAlert 0,"data for both carriages must already be in STO"
+		DoAlert 0,"This is NOT the recommended normalization procedure. Proceed with caution"
+		DoAlert 0,"data for both carriages must already be in STO"
 		V_NormalizeDIV_oneCarriage("STO", "F")
 		V_NormalizeDIV_oneCarriage("STO", "M")
 		return (0)

@@ -1166,13 +1166,21 @@ Function V_fVerifyImportantUnits(string fname)
 		val2 = V_getDet_pixel_num_y(fname,detStr)
 		sprintf tmpStr,"Number of pixels (x,y) = (%d,%d)\r", val, val2
 		Notebook HdrWin,fstyle=0,textRGB=(0,0,0),text=tmpStr
-	
-		// beam center (x,y) in [cm]
-		val  = V_getDet_beam_center_x(fname,detStr)
-		val2 = V_getDet_beam_center_y(fname,detStr)
-		sprintf tmpStr,"Beam center in [cm] (x,y) = (%g,%g)\r", val, val2
+
+		if(cmpstr(detStr,"B") == 0)	
+		// beam center (x,y) in [pixels]
+		val  = V_getDet_beam_center_x_pix(fname,detStr)
+		val2 = V_getDet_beam_center_y_pix(fname,detStr)
+		sprintf tmpStr,"Beam center in [pixels] (x,y) = (%g,%g)\r", val, val2
 		Notebook HdrWin,fstyle=0,textRGB=(0,0,0),text=tmpStr
-			
+		else
+			// beam center (x,y) in [cm]
+			val  = V_getDet_beam_center_x(fname,detStr)
+			val2 = V_getDet_beam_center_y(fname,detStr)
+			sprintf tmpStr,"Beam center in [cm] (x,y) = (%g,%g)\r", val, val2
+			Notebook HdrWin,fstyle=0,textRGB=(0,0,0),text=tmpStr
+		endif
+		
 		// lateral offset in [cm]
 		val = V_getDet_LateralOffset(fname,detStr)
 		sprintf tmpStr,"Lateral offset = %g [cm]\r", val

@@ -602,6 +602,10 @@ End
 // match is the string to look for in the search
 // 0 is a flag to tell it to look in the file catalog (the fastest method)
 // Other options are to grep, or to read the intent field in every file
+//
+// 22 DEC 2026 added Standard/scattering to the combination of possible "sample" files
+// to catch AgBeh, Sil, Plex, etc for reduction
+//
 Function/S V_GetSAMList()
 
 	//	String match="SAMPLE"
@@ -611,6 +615,10 @@ Function/S V_GetSAMList()
 	string purpose = "SCATTERING"
 	string list    = V_getFileIntentPurposeList(intent, purpose, 0)
 
+	intent = "STANDARD"
+	list    += V_getFileIntentPurposeList(intent, purpose, 0)
+
+	list = SortList(List, ";", 0)
 	//	Printf "SAM files = %s\r",list
 	return (list)
 End
@@ -649,60 +657,13 @@ End
 //
 Function/S V_PickBGDButton(string ctrlName) : ButtonControl
 
-	string fname, newList, intent
 	string list = ""
-	string item = ""
-	variable ii, num
+	Variable method = 0
+	
+	string intent = "BLOCKED BEAM"
 
-	PathInfo catPathName
-	string path = S_path
-
-	string match = "BLOCKED BEAM"
-
-	//v_tic()
-	// get the list from the file catalog (=0.0007s)
-	//
-	WAVE/T fileNameW = root:Packages:NIST:VSANS:CatVSHeaderInfo:Filenames
-	WAVE/T intentW   = root:Packages:NIST:VSANS:CatVSHeaderInfo:Intent
-
-	variable np = numpnts(intentW)
-	for(ii = 0; ii < np; ii += 1)
-		if(cmpstr(intentW[ii], match) == 0)
-			list += fileNameW[ii] + ";"
-		endif
-	endfor
-
-	List = SortList(List, ";", 0)
+	List = V_getFileIntentList(intent, method)
 	Printf "BGD files = %s\r", list
-	//v_toc()
-
-	////v_tic()			// from grep = 3.3s
-	//	newList = V_GetRawDataFileList()
-	//	num=ItemsInList(newList)
-	//
-	////	for(ii=0;ii<num;ii+=1)
-	////		item=StringFromList(ii, newList , ";")
-	////		fname = path + item
-	////		intent = V_getReduction_intent(fname)
-	////		if(cmpstr(intent,"BLOCKED BEAM") == 0)
-	////			list += item + ";"
-	////		endif
-	////
-	////	endfor
-	//	list = ""
-	//	for(ii=0;ii<num;ii+=1)
-	//		item=StringFromList(ii, newList , ";")
-	//		Grep/P=catPathName/Q/E=("(?i)"+match) item
-	//		if( V_value )	// at least one instance was found
-	////				Print "found ", item,ii
-	//			list += item + ";"
-	//		endif
-	//	endfor
-	//
-	//
-	//	List = SortList(List,";",0)
-	//	Printf "BGD files = %s\r",list
-	////v_toc()
 
 	return (list)
 End
@@ -710,85 +671,36 @@ End
 //
 Function/S V_PickEMPButton(string ctrlName) : ButtonControl
 
-	string fname, newList, intent
 	string list = ""
-	string item = ""
-	variable ii, num
+	Variable method = 0
+	
+	string intent = "EMPTY CELL"
 
-	PathInfo catPathName
-	string path = S_path
+	List = V_getFileIntentList(intent, method)
 
-	string match = "EMPTY CELL"
-
-	// get the list from the file catalog (=0.0007s)
-	//
-	WAVE/T fileNameW = root:Packages:NIST:VSANS:CatVSHeaderInfo:Filenames
-	WAVE/T intentW   = root:Packages:NIST:VSANS:CatVSHeaderInfo:Intent
-
-	variable np = numpnts(intentW)
-	for(ii = 0; ii < np; ii += 1)
-		if(cmpstr(intentW[ii], match) == 0)
-			list += fileNameW[ii] + ";"
-		endif
-	endfor
-
-	List = SortList(List, ";", 0)
 	Printf "EMP files = %s\r", list
-
-	//
-	//	newList = V_GetRawDataFileList()
-	//	num=ItemsInList(newList)
-	//
-	////	for(ii=0;ii<num;ii+=1)
-	////		item=StringFromList(ii, newList , ";")
-	////		fname = path + item
-	////		intent = V_getReduction_intent(fname)
-	////		if(cmpstr(intent,"EMPTY CELL") == 0)
-	////			list += item + ";"
-	////		endif
-	////
-	////	endfor
-	//
-	//	for(ii=0;ii<num;ii+=1)
-	//		item=StringFromList(ii, newList , ";")
-	//		Grep/P=catPathName/Q/E=("(?i)"+match) item
-	//		if( V_value )	// at least one instance was found
-	////				Print "found ", item,ii
-	//			list += item + ";"
-	//		endif
-	//
-	//	endfor
-	//
-	//	List = SortList(List,";",0)
-	//	Printf "EMP files = %s\r",list
 
 	return (list)
 End
 
+//  returns all files with OPEN BEAM as intent
+// updated 22 DEC 2026 to  include intent=STANDARD + purpose=TRANSMISSION as well
 //
 Function/S V_PickEMPBeamButton(string ctrlName) : ButtonControl
 
-	string fname, newList, intent
 	string list = ""
-	string item = ""
-	variable ii, num
+	variable method = 0
 
-	PathInfo catPathName
-	string path = S_path
+	string intent = "OPEN BEAM"
 
-	string match = "OPEN BEAM"
-
-	// get the list from the file catalog (=0.0007s)
+	// get the list from the file catalog (=0.0007s), method 0
 	//
-	WAVE/T fileNameW = root:Packages:NIST:VSANS:CatVSHeaderInfo:Filenames
-	WAVE/T intentW   = root:Packages:NIST:VSANS:CatVSHeaderInfo:Intent
+	list = V_getFileIntentList(intent, method)		// open beam files
+	
+	intent = "STANDARD"
+	string purpose = "TRANSMISSION"
 
-	variable np = numpnts(intentW)
-	for(ii = 0; ii < np; ii += 1)
-		if(cmpstr(intentW[ii], match) == 0)
-			list += fileNameW[ii] + ";"
-		endif
-	endfor
+	list += V_getFileIntentPurposeList(intent, purpose, method)		// "Standard" + "transmission"
 
 	List = SortList(List, ";", 0)
 	Printf "EMP Beam files = %s\r", list
@@ -855,6 +767,9 @@ Function/S V_GetDIVList()
 	return (list)
 End
 
+// looking for "MASK" as a string in the file name
+// may be able to find "MASK" embedded in the file, as for DIV, but it will be a slow grep search
+//
 Function/S V_GetMSKList()
 
 	string fname, newList, intent
