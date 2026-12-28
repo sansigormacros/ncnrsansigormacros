@@ -1215,6 +1215,11 @@ Function V_fVerifyImportantUnits(string fname)
 	str = V_IdentifyCollimation(fname)
 	sprintf tmpStr,"Collimation type = %s\r", str
 	Notebook HdrWin,fstyle=1,textRGB=(0,0,0),text=tmpStr
+
+	// number of guides
+	str = V_getNumberOfGuides(fname)
+	sprintf tmpStr,"Number of Guides = %s\r", str
+	Notebook HdrWin,fstyle=0,textRGB=(0,0,0),text=tmpStr
 		
 	// wavelength (A)
 	val = V_getWavelength(fname)
