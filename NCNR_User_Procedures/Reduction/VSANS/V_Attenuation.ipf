@@ -15,7 +15,9 @@
 // to be in the same table for interpolation, by use of the "correct" input wavelength
 // velocity_selector lambda is input as is
 // white beam lambda = (lambda * 1e3)
-// graphite crystal lambda = (lambda * 1e6)
+// super white beam lambda = (lambda * 1e6)
+//
+// graphite monochromator is considered equal to velocity selector
 //
 // in this way, the interpolation will work just fine. Otherwise, the only solution I could see was to
 // have separate tables stored in the header for each of the "modes".

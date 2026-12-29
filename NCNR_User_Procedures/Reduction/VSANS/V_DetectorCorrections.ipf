@@ -1390,7 +1390,7 @@ Function V_Absolute_Scale(string type, string absStr)
 	endif
 
 	w_trans   = V_getSampleTransmission(type) //sample transmission
-	w_thick   = V_getSampleThickness(type)    //sample thickness
+	w_thick   = V_getSampleThickness(type)    //sample thickness [cm]
 	trans_err = V_getSampleTransError(type)
 
 	//get the parames from the list

@@ -3229,9 +3229,9 @@ Function V_fPatch_BackDetectorPixel(variable lo, variable hi)
 			V_writeDet_cal_x(fname, detStr, cal_x)
 			V_writeDet_cal_y(fname, detStr, cal_y)
 
-			// patch pixel size x and y [cm]
-			V_writeDet_x_pixel_size(fname, detStr, 0.03175)
-			V_writeDet_y_pixel_size(fname, detStr, 0.03175)
+			// patch pixel size x and y [mm]
+			V_writeDet_x_pixel_size(fname, detStr, 0.3175)
+			V_writeDet_y_pixel_size(fname, detStr, 0.3175)
 
 		else
 			printf "run number %d not found\r", jj

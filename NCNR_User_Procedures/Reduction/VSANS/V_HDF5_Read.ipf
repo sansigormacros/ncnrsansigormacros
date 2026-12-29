@@ -1363,6 +1363,10 @@ End
 //
 // only defined for the "B" detector, and may not be necessary?
 // DONE -- write to return an ARRAY
+//
+// first element cal_x[0] = [cm]
+// others are not used, simply there to ensure linear repsonse
+//
 Function/WAVE V_getDet_cal_x(string fname, string detStr)
 
 	if(cmpstr(detStr, "B") == 0)
@@ -1377,6 +1381,10 @@ End
 
 // only defined for the "B" detector, and may not be necessary?
 // (DONE) -- write to return an ARRAY
+//
+// first element cal_y[0] = [cm]
+// others are not used, simply there to ensure linear repsonse
+//
 Function/WAVE V_getDet_cal_y(string fname, string detStr)
 
 	if(cmpstr(detStr, "B") == 0)
@@ -2034,6 +2042,7 @@ Function V_getSourceAp_distance(string fname)
 End
 
 //	shape (data folder)
+// [mm]
 Function V_getSourceAp_height(string fname)
 
 	string path = "entry:instrument:source_aperture:shape:height"
@@ -2048,6 +2057,7 @@ Function/S V_getSourceAp_shape(string fname)
 End
 
 // this returns TEXT, due to GUI input, == to diameter if CIRCLE
+// [mm]
 Function/S V_getSourceAp_size(string fname)
 
 	string   path = "entry:instrument:source_aperture:shape:size"
@@ -2055,6 +2065,7 @@ Function/S V_getSourceAp_size(string fname)
 	return (V_getStringFromHDF5(fname, path, num))
 End
 
+// [mm]
 Function V_getSourceAp_width(string fname)
 
 	string path = "entry:instrument:source_aperture:shape:width"
@@ -2164,6 +2175,7 @@ End
 //Sample Thickness
 // (DONE) -- somehow, this is not set correctly in the acquisition, so NaN results
 // -- this has been corrected in NICE (when??)
+// expected value is [cm]
 Function V_getSampleThickness(string fname)
 
 	string path = "entry:sample:thickness"
