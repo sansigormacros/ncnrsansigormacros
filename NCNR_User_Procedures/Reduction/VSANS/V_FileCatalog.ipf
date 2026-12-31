@@ -328,7 +328,7 @@ End
 //
 // // new columns of PURPOSE and INTENT can have the values:
 //   PURPOSE = Transmission, Scattering, He3
-//   INTENT = Sample, Empty Cell, Blocked Beam, Open Beam, Standard
+//   INTENT = Sample, Empty Cell, Blocked Beam, Open Beam, Standard, Alignment
 //
 //
 Function V_CatTableHook(string infoStr)
@@ -356,7 +356,7 @@ Function V_CatTableHook(string infoStr)
 			//			Print "column = ",S_selection
 
 			if(cmpstr(S_selection, "Intent.d;") == 0)
-				PopupContextualMenu "Change Intent;-;Sample;Empty Cell;Blocked Beam;Open Beam;Standard;"
+				PopupContextualMenu "Change Intent;-;Sample;Empty Cell;Blocked Beam;Open Beam;Standard;Alignment;"
 
 			elseif(cmpstr(S_selection, "Purpose.d;") == 0)
 				PopupContextualMenu "Change Purpose;-;TRANSMISSION;SCATTERING;He3;"
@@ -487,7 +487,13 @@ Function V_CatTableHook(string infoStr)
 					V_writeReductionIntent(fileNames[ii], "Standard")
 					intent[ii] = "Standard" //update the table too
 					break
-
+				case "Alignment":
+					WAVE/T intent = root:Packages:NIST:VSANS:CatVSHeaderInfo:Intent
+					GetSelection table, CatVSANSTable, 1
+					ii = V_StartRow
+					V_writeReductionIntent(fileNames[ii], "Alignment")
+					intent[ii] = "Alignment" //update the table too
+					break
 				//				case "Copy Run Number":
 				//					//
 				//
