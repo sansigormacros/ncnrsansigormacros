@@ -73,7 +73,7 @@ End
 //
 Proc V_Display_2D_VSANS()
 
-	V_Display_1()
+	V_Display_1_as_panel()
 
 EndMacro
 
@@ -107,10 +107,73 @@ End
 // polarized beam data
 //
 //
-Function V_Display_1()
+// -- this presentation will fail on Igor 9 on Mac, due to a bug where the buttons on the control 
+// bar are unresponsive. WM cannot update the Mac build any longer (see my email thread with them) and there 
+// is no workaround. So I rewrote the display to be a panel with a subwindow, which appears to work correctly.
+// V_Display_1_as_panel() (see below)
+//Function V_Display_1()
+//
+//	variable sc = 1
+//
+//	NVAR gLaptopMode = root:Packages:NIST:VSANS:Globals:gLaptopMode
+//	if(gLaptopMode == 1)
+//		sc = 0.7
+//	endif
+//
+//	DoWindow/F VSANS_NXCS
+//	if(V_flag == 0)
+//		Display/W=(800 * sc, 40 * sc, 1308 * sc, 612 * sc)/K=1
+//		ControlBar 100 * sc
+//		DoWindow/C VSANS_NXCS
+//		Button button0, pos={sc * 20, 10 * sc}, size={sc * 130, 20 * sc}, title="Load 2D NXcanSAS", proc=V_Load2DNXCS_ButtonProc
+//		Button button1, pos={sc * 20, 70 * sc}, size={sc * 130, 20 * sc}, title="Change Display", proc=V_Change_1_ButtonProc
+//		PopupMenu popup0, pos={sc * 20, 40 * sc}, title="Data Folder", value=V_NX2D_fileList()
+//
+//		SetVariable setVar_b, pos={sc * 300, 35 * sc}, size={sc * 120, 15}, title="axis Q", proc=V_2DQ_SetRange_SetVar
+//		SetVariable setVar_b, limits={0.02, 1, 0.02}, value=_NUM:0.12
+//		CheckBox check_0a, title="Log?", size={sc * 60, 20 * sc}, pos={sc * 300, 65 * sc}, proc=V_X1_Log_CheckProc
+//
+//		if(gLaptopMode == 1)
+//			// note that the dimensions here are not strictly followed since the aspect ratio is set below
+//			Display/W=(10 / sc, 20 / sc, 200 / sc, 200 / sc)/HOST=# root:Packages:NIST:VSANS:VCALC:fv_degY vs root:Packages:NIST:VSANS:VCALC:fv_degX
+//		else
+//			Display/W=(19, 14, 500, 500)/HOST=# root:Packages:NIST:VSANS:VCALC:fv_degY vs root:Packages:NIST:VSANS:VCALC:fv_degX
+//		endif
+//		RenameWindow #, Panels_Q
+//		ModifyGraph mode=2 // mode = 2 = dots
+//		ModifyGraph tick=2, mirror=1, grid=2, standoff=0
+//		ModifyGraph width={Aspect, 1}, height={Aspect, 1}, gbRGB=(56797, 56797, 56797)
+//		SetAxis left - 0.2, 0.2
+//		SetAxis bottom - 0.2, 0.2
+//		Label left, "Qy"
+//		Label bottom, "Qx"
+//		SetActiveSubwindow ##
+//
+//	endif
+//
+//	SetDataFolder root:
+//
+//	return (0)
+//End
+
+//
+// data loaded from a 2D NXcanSAS file can be displayed -- all panels together, plotted in terms
+// of q-values. The NXcanSAS folder structure is very different from the WORK folder, so I can't
+// use any of that framework to plot. This plotting framework is similar to the plotting of the
+// polarized beam data
+//
+//
+// -- Drawing as a graph with a control bar will fail on Igor 9 on Mac, due to a bug where the buttons on the control 
+// bar are unresponsive. WM cannot update the Mac build any longer (see my email thread with them) and there 
+// is no workaround. So I rewrote the display to be a panel with a subwindow, which appears to work correctly, here
+// and in multiple other panels.
+// V_Display_1_as_panel() (see below)
+//
+Function V_Display_1_as_panel()
 
 	variable sc = 1
-
+	Variable adj=0
+	
 	NVAR gLaptopMode = root:Packages:NIST:VSANS:Globals:gLaptopMode
 	if(gLaptopMode == 1)
 		sc = 0.7
@@ -118,9 +181,13 @@ Function V_Display_1()
 
 	DoWindow/F VSANS_NXCS
 	if(V_flag == 0)
-		Display/W=(800 * sc, 40 * sc, 1308 * sc, 612 * sc)/K=1
-		ControlBar 100 * sc
-		DoWindow/C VSANS_NXCS
+	
+		NewPanel/W=(800 * sc, 40 * sc, 1308 * sc, 612 * sc)/N=VSANS_NXCS/K=1
+	
+	
+	//	Display/W=(800 * sc, 40 * sc, 1308 * sc, 612 * sc)/K=1
+	//	ControlBar 100 * sc
+	//	DoWindow/C VSANS_NXCS
 		Button button0, pos={sc * 20, 10 * sc}, size={sc * 130, 20 * sc}, title="Load 2D NXcanSAS", proc=V_Load2DNXCS_ButtonProc
 		Button button1, pos={sc * 20, 70 * sc}, size={sc * 130, 20 * sc}, title="Change Display", proc=V_Change_1_ButtonProc
 		PopupMenu popup0, pos={sc * 20, 40 * sc}, title="Data Folder", value=V_NX2D_fileList()
@@ -129,12 +196,14 @@ Function V_Display_1()
 		SetVariable setVar_b, limits={0.02, 1, 0.02}, value=_NUM:0.12
 		CheckBox check_0a, title="Log?", size={sc * 60, 20 * sc}, pos={sc * 300, 65 * sc}, proc=V_X1_Log_CheckProc
 
+		adj = 100
 		if(gLaptopMode == 1)
 			// note that the dimensions here are not strictly followed since the aspect ratio is set below
-			Display/W=(10 / sc, 20 / sc, 200 / sc, 200 / sc)/HOST=# root:Packages:NIST:VSANS:VCALC:fv_degY vs root:Packages:NIST:VSANS:VCALC:fv_degX
+			Display/W=(10 / sc, (20+adj)/ sc, 200 / sc, (200+adj) / sc)/HOST=# root:Packages:NIST:VSANS:VCALC:fv_degY vs root:Packages:NIST:VSANS:VCALC:fv_degX
 		else
-			Display/W=(19, 14, 500, 500)/HOST=# root:Packages:NIST:VSANS:VCALC:fv_degY vs root:Packages:NIST:VSANS:VCALC:fv_degX
+			Display/W=(19, 14+adj, 500, 500+adj)/HOST=# root:Packages:NIST:VSANS:VCALC:fv_degY vs root:Packages:NIST:VSANS:VCALC:fv_degX
 		endif
+
 		RenameWindow #, Panels_Q
 		ModifyGraph mode=2 // mode = 2 = dots
 		ModifyGraph tick=2, mirror=1, grid=2, standoff=0
@@ -151,6 +220,8 @@ Function V_Display_1()
 
 	return (0)
 End
+
+
 
 // folder is the data folder
 //

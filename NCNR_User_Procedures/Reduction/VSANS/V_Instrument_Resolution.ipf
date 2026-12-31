@@ -18,10 +18,10 @@
 // format for the resolution information that is different than the three column format.
 // -- as of 2021, these cases are "handled" in the following ways:
 // 1) white beam and super white beam conditions cannot be forced into a Gaussian
-//   resolution function since hte wavelength distribution is so asymmetric. The wavelength
+//   resolution function since the wavelength distribution is so asymmetric. The wavelength
 //   integration must be done numerically, separate from the geometry contribution to the
 //   resolution. So the *resolution* reported for white beam and super white beam contains
-//   NO wavelenght component - only geometry. This is done by artificially (and temporarily)
+//   NO wavelength component - only geometry. This is done by artificially (and temporarily)
 //   setting the wavelength spread to 0.01 for the calculation. The analysis program must be
 //   responsible for knowing how to do the proper wavelength distribution integration ***
 //
@@ -35,10 +35,10 @@
 //
 //
 // 2D VSANS data output uses the NXcanSANS output format developed and coded in by Jeff Krzywon
-// -- the details of the 2D resolution and errors are partially verified (for the pinhole case)
+// -- the details of the 2D resolution and errors are verified (for the pinhole case)
 //
-// the 2D SANS-like resolution calculation is also expected to be similar to SANS, but is
-// unverified at this point (July 2017). 2D errors are also unverified.
+// the 2D SANS-like resolution calculation is also expected to be similar to SANS, and has
+// been verified at this point (Mar 2018). 2D errors are also verified.
 //
 
 // TODO:
@@ -46,13 +46,7 @@
 // Sample Aperture to Gate Valve (cm)  == /instrument/sample_aperture/distance
 // Sample [position] to Gate Valve (cm) = /instrument/sample_table/offset_distance
 //
-// -- the dimensions and the units for the beam stops are very odd, and what is written to the
-//   file is not what is noted in the GUI - so verify the units that I'm actually reading.
-//
-//
-// -- still missing a lot of physical dimensions for the SANS (1D) case
-// let alone anything more complex
-//
+
 
 //**********************
 // Resolution calculation - used by the averaging routines

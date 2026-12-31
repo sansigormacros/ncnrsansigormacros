@@ -1168,9 +1168,11 @@ Function V_fVerifyImportantUnits(string fname)
 		Notebook HdrWin,fstyle=0,textRGB=(0,0,0),text=tmpStr
 
 		if(cmpstr(detStr,"B") == 0)	
-		// beam center (x,y) in [pixels]
-		val  = V_getDet_beam_center_x_pix(fname,detStr)
-		val2 = V_getDet_beam_center_y_pix(fname,detStr)
+		// beam center (x,y) in [pixels], always for B
+//		val  = V_getDet_beam_center_x_pix(fname,detStr)
+//		val2 = V_getDet_beam_center_y_pix(fname,detStr)
+		val  = V_getDet_beam_center_x(fname,detStr)
+		val2 = V_getDet_beam_center_y(fname,detStr)
 		sprintf tmpStr,"Beam center in [pixels] (x,y) = (%g,%g)\r", val, val2
 		Notebook HdrWin,fstyle=0,textRGB=(0,0,0),text=tmpStr
 		else

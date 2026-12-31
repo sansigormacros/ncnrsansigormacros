@@ -571,7 +571,7 @@ End
 //
 // - data can then be read back in to display all three carriages on a common QxQy scale
 //
-//
+// DEC 2026 -- improved to pick up current file and work folder, and add this to the name
 Function V_SaveDataAs_NXcanSAS2D() : GraphMarquee
 
 	GetMarquee left, bottom
@@ -579,7 +579,21 @@ Function V_SaveDataAs_NXcanSAS2D() : GraphMarquee
 		Print "There is no Marquee"
 	else
 
-		Execute "V_QuickSave_as_NXcanSAS2D()"
+		SVAR curFile = root:Packages:NIST:VSANS:Globals:gLastLoadedFile
+		SVAR activeType = root:Packages:NIST:VSANS:Globals:gCurDispType
+	
+//		Execute "V_QuickSave_as_NXcanSAS2D()"
+		string fullPath
+		variable dialog = 0		//give full name/path, bypass the dialog for save
+		PathInfo home
+	
+		String newFileName = V_RemoveDotExtension(curFile) + "."+activeType
+		
+		fullPath = S_Path + newFileName + ".2D.h5"
+		
+		V_WriteNXcanSAS2DData(activeType, fullPath, newFileName, dialog)
+	
+		Print "Wrote data file: " + newFileName + ".2D.h5"
 
 	endif
 	return(0)

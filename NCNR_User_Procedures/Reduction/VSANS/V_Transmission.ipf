@@ -406,10 +406,10 @@ Function V_CalcTransmListButtonProc(STRUCT WMButtonAction &ba) : ButtonControl
 				SamFile = StringFromList(ii, list, ";")
 
 				if(ii == 0)
-					// calculate the transmission for the first file
+					// calculate the transmission for the first file, and write the values to the file
 					V_CalcOneTransmission(SamFile, TransFile, EmptyFile)
 				else
-					// then just write in the values (globals) that V_CalcOne determined
+					// don't recalculate - just write in the values (globals) that V_CalcOne determined
 					NVAR gTrans    = root:Packages:NIST:VSANS:Globals:Transmission:gTrans
 					NVAR gTransErr = root:Packages:NIST:VSANS:Globals:Transmission:gTransErr
 

@@ -298,6 +298,16 @@ Function V_LoadHDF5Data(string file, string folder)
 			// beam center is in pixels, so use the old routine
 			V_ConvertBeamCtrPix_to_mmB(folder, detStr, destPath)
 
+			// copy the beam center value (which is in pixels for B) to a specifically named _pix version
+			// as this is used for 2D resolution (and fails if it is not there)
+			Make/O/D/N=1 $(destPath + ":entry:instrument:detector_" + detStr + ":beam_center_x_pix")
+			Make/O/D/N=1 $(destPath + ":entry:instrument:detector_" + detStr + ":beam_center_y_pix")
+			WAVE x_pix = $(destPath + ":entry:instrument:detector_" + detStr + ":beam_center_x_pix")
+			WAVE y_pix = $(destPath + ":entry:instrument:detector_" + detStr + ":beam_center_y_pix")
+		
+			x_pix[0] = V_getDet_beam_center_x(folder, detStr)
+			y_pix[0] = V_getDet_beam_center_y(folder, detStr)
+
 			//			endif
 			V_Detector_CalcQVals(folder, detStr, destPath)
 

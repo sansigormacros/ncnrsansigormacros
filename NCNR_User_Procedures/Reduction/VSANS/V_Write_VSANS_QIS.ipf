@@ -530,7 +530,7 @@ end
 // + limited header information
 //
 //	Jan 2019 -- first version, simply exports the basic matrix of data with no resolution information
-//
+// DATE?? -- updated to export 2D resolution information
 //
 Function V_QxQy_Export(type,fullpath,newFileName,dialog)
 	String type,fullpath,newFileName

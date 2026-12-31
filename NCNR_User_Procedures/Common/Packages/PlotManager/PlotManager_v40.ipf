@@ -104,7 +104,7 @@ Function A_PlotManager_Append(ctrlName) : ButtonControl
 	//appends data set from memory
 	
 	//get the current selection
-	ControlInfo popup0
+	ControlInfo/W=Plot_Manager popup0
 	if(strlen(S_Value)==0 || cmpstr(S_Value,"No data loaded")==0)
 		Abort "You must load data from a file into memory before appending the data"
 	Endif
@@ -149,7 +149,7 @@ Proc A_PlotManager_newGraph(ctrlName) : ButtonControl
 	String ctrlName
 	
 	//get the current selection
-	ControlInfo popup0
+	ControlInfo/W=Plot_Manager popup0
 	if(strlen(S_Value)==0 || cmpstr(S_Value,"No data loaded")==0)
 		Abort "You must load data from a file into memory before plotting the data"
 	Endif
@@ -198,7 +198,7 @@ Proc A_PlotManager_Kill(ctrlName) : ButtonControl
 	String savDF=GetDataFolder(1)
 	String DF
 
-	ControlInfo popup0
+	ControlInfo/W=Plot_Manager popup0
 	DF=S_Value		//this will end in "i"
 
 	SetDataFolder DF
@@ -300,7 +300,7 @@ Function A_OneDLoader_LoadButton(ctrlName) : ButtonControl
 	
 	Variable doGraph,cnt
 
-	ControlInfo check0
+	ControlInfo/W=Plot_Manager check0
 	doGraph=V_Value
 	cnt=0
 	// get the current state
